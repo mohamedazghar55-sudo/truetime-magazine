@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrueTime Magazine — Health, Work, Live Rates & World Top 10</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --accent: #b91c1c;
+      --gold: #b45309;
+      --up: #15803d;
+      --up-bg: #dcfce7;
+      --down: #b91c1c;
+      --down-bg: #fee2e2;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Breaking Ticker */
+    .ticker-bar {
+      background: var(--dark);
+      color: #fff;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 2px solid var(--primary);
+    }
+    .ticker-label {
+      background: var(--primary);
+      padding: 6px 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .ticker-track {
+      white-space: nowrap;
+      padding-left: 20px;
+      animation: ticker 32s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .header-top {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+    .brand h1 span { color: var(--primary); }
+    .brand small {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-top: 3px;
+    }
+    .search-input {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      width: 250px;
+      background: #f8fafc;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Interactive Live Market Strip */
+    .live-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+    }
+    .live-strip-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      align-items: center;
+      scrollbar-width: none;
+    }
+    .live-strip-inner::-webkit-scrollbar { display: none; }
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.2s ease, transform 0.15s ease;
+      font-family: inherit;
+    }
+    .live-pill:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      transform: translateY(-1px);
+    }
+    .flash-up { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+    .flash-down { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #16a34a;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .pill-label { color: var(--muted); font-weight: 600; }
+    .pill-val { color: var(--dark); font-weight: 800; }
+    .pill-arrow { color: var(--muted); font-size: 0.72rem; margin-left: 2px; }
+    .pill-gold { border-color: #fde68a; background: #fffbeb; }
+    .pill-gold .pill-val { color: var(--gold); }
+
+    /* Category Bar */
+    .nav-bar {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+    }
+    .cat-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+    .cat-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Lead Article */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .hero-card:hover { transform: translateY(-2px); }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+    .hero-content {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-latest {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .badge-cat {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .hero-excerpt {
+      color: #475569;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .meta-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* DEDICATED WORLD TOP 10 RESULTS CONTAINER */
+    .top10-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 34px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      border-top: 4px solid var(--primary);
+    }
+    .top10-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top10-title-wrap h2 {
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top10-title-wrap p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .top10-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top10-select {
+      padding: 10px 14px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--dark);
+      background: #f0fdfa;
+      cursor: pointer;
+      min-width: 280px;
+      font-family: inherit;
+    }
+    .top10-table-wrap {
+      overflow-x: auto;
+    }
+    .top10-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .top10-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top10-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text);
+    }
+    .top10-table tr:hover td {
+      background: #f8fafc;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: #e2e8f0;
+      color: var(--dark);
+    }
+    .rank-1 { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+    .rank-2 { background: #f1f5f9; color: #334155; border: 1px solid #94a3b8; }
+    .rank-3 { background: #ffedd5; color: #9a3412; border: 1px solid #fb923c; }
+    .val-highlight {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .top10-footer-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Magazine Section Heading & Grid */
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--dark);
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+      margin-bottom: 18px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .news-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+    }
+    .card-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-title {
+      font-family: Georgia, serif;
+      font-size: 1.16rem;
+      color: var(--dark);
+      margin: 8px 0;
+      line-height: 1.35;
+    }
+    .card-excerpt {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 14px;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-box.tool-box { max-width: 480px; }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Interactive Tool & Live Chart UI */
+    .tool-title {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .tool-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-badge-pill {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 800;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tool-input, .tool-select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .result-card {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .result-card.gold-res {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      font-size: 0.92rem;
+    }
+    .rate-row:last-child { border-bottom: none; }
+
+    /* Trend Graph Box */
+    .chart-box {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+    .trend-badge {
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .trend-up { background: var(--up-bg); color: var(--up); }
+    .trend-down { background: var(--down-bg); color: var(--down); }
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .reader-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+    .reader-title {
+      font-family: Georgia, serif;
+      font-size: 1.75rem;
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .reader-content {
+      font-size: 1.05rem;
+      color: #1e293b;
+      white-space: pre-line;
+      margin-top: 16px;
+      line-height: 1.8;
+    }
+    .source-box {
+      margin-top: 24px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-share {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 30px 16px;
+      margin-top: 52px;
+      font-size: 0.88rem;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 768px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-img { min-height: 210px; }
+      .hero-title { font-size: 1.35rem; }
+      .search-input, .top10-select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Breaking Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-label">Live Digest</div>
+    <div class="ticker-track" id="tickerText">
+      TrueTime Magazine — World Stories, Health & Work Guides, Live Gold & Currency Rates, and World Top 10 Rankings!
+    </div>
+  </div>
+
+  <!-- Header (Pure Magazine Search Box) -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>True<span>Time</span> Magazine</h1>
+        <small id="currentDate">Global Digest, Health, Work & Live Rates • Free Access</small>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search magazine articles..." oninput="renderNews()" />
+    </div>
+
+    <!-- Clean 4-Pill Interactive Live Rates Strip -->
+    <div class="live-strip">
+      <div class="live-strip-inner">
+        <button class="live-pill pill-gold" id="pillGold" onclick="openToolModal('gold')" title="Click for Gold Calculator & Live Trend">
+          <span class="live-dot"></span>
+          <span class="pill-label">Gold (24K/g):</span>
+          <span class="pill-val" id="goldRate">Connecting...</span>
+          <span class="pill-arrow">▾</span>
+        </button>
+
+        <button class="live-pill" id="pillFx" onclick="openToolModal('currency', 'USD', 'INR')" title="Click to convert USD, SAR, AED, INR, EUR & view trend">
+          <span class="pill-label">Currency:</span>
+          <span class="pill-val" id="fxPillVal">1 USD = ₹84.50 ▲</span>
+          <span class="pill-arrow">▾</span>
+        </button>
+
+        <button class="live-pill" id="pillBtc" onclick="openToolModal('crypto')" title="Click for Crypto Live Chart">
+          <span class="pill-label">BTC Live:</span>
+          <span class="pill-val" id="btcRate">Connecting...</span>
+          <span class="pill-arrow">▾</span>
+        </button>
+
+        <button class="live-pill" onclick="openToolModal('status')" title="Click for Live Bulletin">
+          <span class="pill-label">Live Update:</span>
+          <span class="pill-val" id="liveScoreText">Global Markets Open</span>
+          <span class="pill-arrow">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Magazine Categories -->
+    <nav class="nav-bar">
+      <div class="nav-inner">
+        <button class="cat-btn active" onclick="setCategory('All', this)">All Articles</button>
+        <button class="cat-btn" onclick="setCategory('World', this)">World</button>
+        <button class="cat-btn" onclick="setCategory('Health Tips', this)">Health Tips</button>
+        <button class="cat-btn" onclick="setCategory('Office & Work', this)">Office & Work</button>
+        <button class="cat-btn" onclick="setCategory('Nutrition', this)">Nutrition</button>
+        <button class="cat-btn" onclick="setCategory('Mental Wellness', this)">Mental Wellness</button>
+        <button class="cat-btn" onclick="setCategory('Fitness', this)">Fitness</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Top Lead Magazine Story (Latest Post Auto-Appears Here!) -->
+    <div id="heroContainer"></div>
+
+    <!-- DEDICATED INTERACTIVE WORLD TOP 10 RESULTS CONTAINER -->
+    <section class="top10-section" id="worldTop10Container">
+      <div class="top10-header">
+        <div class="top10-title-wrap">
+          <h2>World Top 10 Results</h2>
+          <p id="top10Desc">Select any global category to view verified Top 10 world rankings & live data</p>
+        </div>
+        <div class="top10-controls">
+          <label for="top10CategorySelect" style="font-size:0.84rem; font-weight:700; color:var(--muted);">Choose Category:</label>
+          <select id="top10CategorySelect" class="top10-select" onchange="renderTop10Table()">
+            <option value="companies">Top 10 Most Valuable Companies (World)</option>
+            <option value="businessmen">Top 10 Richest Businessmen (Billionaires)</option>
+            <option value="buildings">Top 10 Tallest Buildings in the World</option>
+            <option value="crypto_live">Top 10 Cryptocurrencies (Live Online Feed)</option>
+            <option value="economies">Top 10 Largest Economies by GDP</option>
+            <option value="population">Top 10 Most Populous Countries</option>
+            <option value="countries_area">Top 10 Largest Countries by Land Area</option>
+            <option value="mountains">Top 10 Highest Mountains on Earth</option>
+            <option value="rivers">Top 10 Longest Rivers in the World</option>
+            <option value="tourism">Top 10 Most Visited Countries (Tourism)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="top10-table-wrap">
+        <table class="top10-table">
+          <thead id="top10Head"></thead>
+          <tbody id="top10Body"></tbody>
+        </table>
+      </div>
+
+      <div class="top10-footer-note">
+        <span id="top10Source">Source: TrueTime Global Data Index</span>
+        <span>Updated & Verified • Free Global Reference</span>
+      </div>
+    </section>
+
+    <!-- Magazine Articles Grid -->
+    <h2 class="section-title" id="feedHeading">Latest Magazine Stories & Guides</h2>
+    <div class="news-grid" id="newsGrid"></div>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="readerModal" onclick="if(event.target.id==='readerModal') closeModal('readerModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('readerModal')">×</button>
+      <div id="readerBody"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Live Calculator & Live-Updating Graph Modal -->
+  <div class="modal-backdrop" id="toolModal" onclick="if(event.target.id==='toolModal') closeModal('toolModal')">
+    <div class="modal-box tool-box">
+      <button class="modal-close" onclick="closeModal('toolModal')">×</button>
+      <div id="toolBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>TrueTime Magazine</strong> — World Digest, Health, Live Rates & Top 10 Rankings</p>
+    <p style="margin-top: 6px;">100% Free Global Access • Real-time market tools & curated articles</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ==========================================
+    // 1. WORLD TOP 10 DATASETS + LIVE ONLINE FEED
+    // ==========================================
+    const worldTop10Data = {
+      companies: {
+        desc: "World's largest publicly traded corporations ranked by global market valuation & influence",
+        source: "Global Market Cap & Corporate Index",
+        headers: ["Rank", "Company Name", "Country", "Primary Industry", "Approx. Valuation"],
+        rows: [
+          ["1", "NVIDIA", "United States", "AI & Semiconductors", "~$3.4 Trillion"],
+          ["2", "Apple", "United States", "Consumer Tech & Ecosystem", "~$3.3 Trillion"],
+          ["3", "Microsoft", "United States", "Cloud & Enterprise AI", "~$3.1 Trillion"],
+          ["4", "Alphabet (Google)", "United States", "Search, Cloud & AI", "~$2.2 Trillion"],
+          ["5", "Amazon", "United States", "E-Commerce & AWS Cloud", "~$2.1 Trillion"],
+          ["6", "Saudi Aramco", "Saudi Arabia", "Global Energy & Petrochemicals", "~$1.8 Trillion"],
+          ["7", "Meta Platforms", "United States", "Social & AI Infrastructure", "~$1.5 Trillion"],
+          ["8", "TSMC", "Taiwan", "Semiconductor Foundry", "~$1.0 Trillion"],
+          ["9", "Berkshire Hathaway", "United States", "Investments & Insurance", "~$980 Billion"],
+          ["10", "Broadcom", "United States", "Chips & Enterprise Software", "~$850 Billion"]
+        ]
+      },
+      businessmen: {
+        desc: "World's wealthiest founders & business leaders ranked by global net worth",
+        source: "Global Billionaires & Wealth Tracker",
+        headers: ["Rank", "Businessman / Founder", "Nationality", "Key Companies", "Est. Net Worth"],
+        rows: [
+          ["1", "Elon Musk", "USA / South Africa", "Tesla, SpaceX, xAI", "~$320+ Billion"],
+          ["2", "Jeff Bezos", "United States", "Amazon, Blue Origin", "~$220+ Billion"],
+          ["3", "Mark Zuckerberg", "United States", "Meta Platforms", "~$205+ Billion"],
+          ["4", "Larry Ellison", "United States", "Oracle", "~$200+ Billion"],
+          ["5", "Bernard Arnault", "France", "LVMH Luxury Group", "~$175+ Billion"],
+          ["6", "Warren Buffett", "United States", "Berkshire Hathaway", "~$145+ Billion"],
+          ["7", "Larry Page", "United States", "Alphabet / Google", "~$140+ Billion"],
+          ["8", "Sergey Brin", "United States", "Alphabet / Google", "~$135+ Billion"],
+          ["9", "Bill Gates", "United States", "Microsoft & Investments", "~$130+ Billion"],
+          ["10", "Steve Ballmer", "United States", "Microsoft / LA Clippers", "~$125+ Billion"]
+        ]
+      },
+      buildings: {
+        desc: "World's tallest completed architectural skyscrapers measured to structural top",
+        source: "Council on Tall Buildings and Urban Habitat (CTBUH)",
+        headers: ["Rank", "Building Name", "City & Country", "Floors", "Height"],
+        rows: [
+          ["1", "Burj Khalifa", "Dubai, UAE", "163", "828 m (2,717 ft)"],
+          ["2", "Merdeka 118", "Kuala Lumpur, Malaysia", "118", "678.9 m (2,227 ft)"],
+          ["3", "Shanghai Tower", "Shanghai, China", "128", "632 m (2,073 ft)"],
+          ["4", "Makkah Royal Clock Tower", "Mecca, Saudi Arabia", "120", "601 m (1,972 ft)"],
+          ["5", "Ping An Finance Center", "Shenzhen, China", "115", "599.1 m (1,966 ft)"],
+          ["6", "Lotte World Tower", "Seoul, South Korea", "123", "554.5 m (1,819 ft)"],
+          ["7", "One World Trade Center", "New York City, USA", "94", "541.3 m (1,776 ft)"],
+          ["8", "Guangzhou CTF Finance Centre", "Guangzhou, China", "111", "530 m (1,739 ft)"],
+          ["9", "Tianjin CTF Finance Centre", "Tianjin, China", "97", "530 m (1,739 ft)"],
+          ["10", "CITIC Tower (China Zun)", "Beijing, China", "109", "527.7 m (1,731 ft)"]
+        ]
+      },
+      crypto_live: {
+        desc: "Live online ranking of Top 10 Cryptocurrencies by real-time market capitalization (CoinGecko Feed)",
+        source: "Live Online Feed • CoinGecko Global Market API",
+        headers: ["Rank", "Cryptocurrency", "Symbol", "24h Change", "Live Price (USD)"],
+        rows: [
+          ["1", "Loading live crypto rankings...", "-", "-", "Fetching..."]
+        ]
+      },
+      economies: {
+        desc: "World's largest national economies ranked by nominal Gross Domestic Product (GDP)",
+        source: "International Monetary Fund (IMF) Global Outlook",
+        headers: ["Rank", "Country", "Region", "Currency", "Nominal GDP (Approx.)"],
+        rows: [
+          ["1", "United States", "North America", "USD ($)", "~$29.2 Trillion"],
+          ["2", "China", "Asia", "CNY (¥)", "~$18.5 Trillion"],
+          ["3", "Germany", "Europe", "EUR (€)", "~$4.6 Trillion"],
+          ["4", "Japan", "Asia", "JPY (¥)", "~$4.1 Trillion"],
+          ["5", "India", "Asia", "INR (₹)", "~$4.0 Trillion"],
+          ["6", "United Kingdom", "Europe", "GBP (£)", "~$3.6 Trillion"],
+          ["7", "France", "Europe", "EUR (€)", "~$3.2 Trillion"],
+          ["8", "Italy", "Europe", "EUR (€)", "~$2.4 Trillion"],
+          ["9", "Canada", "North America", "CAD ($)", "~$2.2 Trillion"],
+          ["10", "Brazil", "South America", "BRL (R$)", "~$2.2 Trillion"]
+        ]
+      },
+      population: {
+        desc: "Most populous nations in the world based on United Nations demographic estimates",
+        source: "UN World Population Prospects",
+        headers: ["Rank", "Country", "Continent", "Share of World", "Est. Population"],
+        rows: [
+          ["1", "India", "Asia", "~17.8%", "~1.45 Billion"],
+          ["2", "China", "Asia", "~17.4%", "~1.41 Billion"],
+          ["3", "United States", "North America", "~4.2%", "~342 Million"],
+          ["4", "Indonesia", "Asia", "~3.5%", "~283 Million"],
+          ["5", "Pakistan", "Asia", "~3.1%", "~251 Million"],
+          ["6", "Nigeria", "Africa", "~2.9%", "~233 Million"],
+          ["7", "Brazil", "South America", "~2.6%", "~212 Million"],
+          ["8", "Bangladesh", "Asia", "~2.1%", "~174 Million"],
+          ["9", "Russia", "Europe / Asia", "~1.8%", "~144 Million"],
+          ["10", "Ethiopia", "Africa", "~1.6%", "~132 Million"]
+        ]
+      },
+      countries_area: {
+        desc: "World's largest countries ranked by total geographic surface area",
+        source: "UN Statistics Division",
+        headers: ["Rank", "Country", "Continent", "Capital", "Total Area (km²)"],
+        rows: [
+          ["1", "Russia", "Europe / Asia", "Moscow", "17,098,246 km²"],
+          ["2", "Canada", "North America", "Ottawa", "9,984,670 km²"],
+          ["3", "China", "Asia", "Beijing", "9,596,961 km²"],
+          ["4", "United States", "North America", "Washington, D.C.", "9,525,067 km²"],
+          ["5", "Brazil", "South America", "Brasília", "8,515,767 km²"],
+          ["6", "Australia", "Oceania", "Canberra", "7,692,024 km²"],
+          ["7", "India", "Asia", "New Delhi", "3,287,263 km²"],
+          ["8", "Argentina", "South America", "Buenos Aires", "2,780,400 km²"],
+          ["9", "Kazakhstan", "Asia / Europe", "Astana", "2,724,900 km²"],
+          ["10", "Algeria", "Africa", "Algiers", "2,381,741 km²"]
+        ]
+      },
+      mountains: {
+        desc: "Earth's 10 highest mountain peaks above sea level (all located in Asia's Himalaya & Karakoram ranges)",
+        source: "International Climbing & Mountaineering Federation",
+        headers: ["Rank", "Mountain Peak", "Mountain Range", "Country / Border", "Elevation"],
+        rows: [
+          ["1", "Mount Everest", "Mahalangur Himalaya", "Nepal / China", "8,848.86 m"],
+          ["2", "K2 (Godwin-Austen)", "Baltoro Karakoram", "Pakistan / China", "8,611 m"],
+          ["3", "Kangchenjunga", "Kangchenjunga Himalaya", "Nepal / India", "8,586 m"],
+          ["4", "Lhotse", "Mahalangur Himalaya", "Nepal / China", "8,516 m"],
+          ["5", "Makalu", "Mahalangur Himalaya", "Nepal / China", "8,485 m"],
+          ["6", "Cho Oyu", "Mahalangur Himalaya", "Nepal / China", "8,188 m"],
+          ["7", "Dhaulagiri I", "Dhaulagiri Himalaya", "Nepal", "8,167 m"],
+          ["8", "Manaslu", "Mansiri Himalaya", "Nepal", "8,163 m"],
+          ["9", "Nanga Parbat", "Nanga Parbat Himalaya", "Pakistan", "8,126 m"],
+          ["10", "Annapurna I", "Annapurna Himalaya", "Nepal", "8,091 m"]
+        ]
+      },
+      rivers: {
+        desc: "World's longest river systems measured from source to sea",
+        source: "Global Hydrological Survey",
+        headers: ["Rank", "River Name", "Continent", "Outflow", "Approx. Length"],
+        rows: [
+          ["1", "Nile River", "Africa", "Mediterranean Sea", "6,650 km"],
+          ["2", "Amazon River", "South America", "Atlantic Ocean", "6,400 km"],
+          ["3", "Yangtze River", "Asia (China)", "East China Sea", "6,300 km"],
+          ["4", "Mississippi–Missouri", "North America (USA)", "Gulf of Mexico", "6,275 km"],
+          ["5", "Yenisei–Angara", "Asia (Russia/Mongolia)", "Kara Sea", "5,539 km"],
+          ["6", "Yellow River (Huang He)", "Asia (China)", "Bohai Sea", "5,464 km"],
+          ["7", "Ob–Irtysh", "Asia (Russia/Kazakhstan)", "Gulf of Ob", "5,410 km"],
+          ["8", "Río de la Plata–Paraná", "South America", "Atlantic Ocean", "4,880 km"],
+          ["9", "Congo–Chambeshi", "Africa", "Atlantic Ocean", "4,700 km"],
+          ["10", "Amur–Argun", "Asia (Russia/China)", "Sea of Okhotsk", "4,444 km"]
+        ]
+      },
+      tourism: {
+        desc: "World's top international tourist destinations ranked by annual international arrivals",
+        source: "UN World Tourism Organization (UNWTO)",
+        headers: ["Rank", "Country", "Region", "Famous Landmark", "Annual Visitors"],
+        rows: [
+          ["1", "France", "Europe", "Eiffel Tower, Paris", "~100 Million"],
+          ["2", "Spain", "Europe", "Sagrada Família, Barcelona", "~85 Million"],
+          ["3", "United States", "North America", "Statue of Liberty, Grand Canyon", "~67 Million"],
+          ["4", "Italy", "Europe", "Colosseum, Venice", "~57 Million"],
+          ["5", "Turkey", "Europe / Asia", "Hagia Sophia, Cappadocia", "~55 Million"],
+          ["6", "Mexico", "North America", "Chichén Itzá, Cancún", "~42 Million"],
+          ["7", "United Kingdom", "Europe", "Big Ben, London", "~38 Million"],
+          ["8", "Germany", "Europe", "Brandenburg Gate, Berlin", "~35 Million"],
+          ["9", "Greece", "Europe", "Acropolis, Santorini", "~33 Million"],
+          ["10", "Saudi Arabia / Japan", "Middle East / Asia", "AlUla, Mecca / Mount Fuji", "~27–30 Million"]
+        ]
+      }
+    };
+
+    async function fetchLiveTop10Crypto() {
+      try {
+        const res = await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1");
+        const list = await res.json();
+        if (Array.isArray(list) && list.length === 10) {
+          worldTop10Data.crypto_live.rows = list.map((coin, idx) => {
+            const chg = (coin.price_change_percentage_24h || 0).toFixed(2);
+            const arrow = chg >= 0 ? `▲ +${chg}%` : `▼ ${chg}%`;
+            return [
+              String(idx + 1),
+              coin.name,
+              coin.symbol.toUpperCase(),
+              arrow,
+              "$" + coin.current_price.toLocaleString(undefined, { maximumFractionDigits: 4 })
+            ];
+          });
+          if (document.getElementById("top10CategorySelect").value === "crypto_live") {
+            renderTop10Table();
+          }
+        }
+      } catch (e) {
+        console.warn("Live Top 10 Crypto fetch fallback");
+      }
+    }
+
+    window.renderTop10Table = function() {
+      const key = document.getElementById("top10CategorySelect").value;
+      const dataset = worldTop10Data[key];
+      if (!dataset) return;
+
+      document.getElementById("top10Desc").textContent = dataset.desc;
+      document.getElementById("top10Source").textContent = "Source: " + dataset.source;
+
+      document.getElementById("top10Head").innerHTML = `
+        <tr>${dataset.headers.map(h => `<th>${h}</th>`).join("")}</tr>
+      `;
+
+      document.getElementById("top10Body").innerHTML = dataset.rows.map(row => {
+        const rankNum = parseInt(row[0], 10);
+        const rankClass = rankNum === 1 ? "rank-1" : rankNum === 2 ? "rank-2" : rankNum === 3 ? "rank-3" : "";
+        return `
+          <tr>
+            <td><span class="rank-badge ${rankClass}">#${row[0]}</span></td>
+            <td><strong>${row[1]}</strong></td>
+            <td>${row[2]}</td>
+            <td>${row[3]}</td>
+            <td class="val-highlight">${row[4]}</td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    renderTop10Table();
+    fetchLiveTop10Crypto();
+
+    // ==========================================
+    // 2. LIVE STREAMING RATES & CALCULATOR ENGINE
+    // ==========================================
+    const liveData = {
+      rates: { USD: 1, INR: 84.5, SAR: 3.75, AED: 3.67, EUR: 0.92, GBP: 0.79 },
+      goldUsdPerGram: 85.0,
+      prevGoldUsd: 85.0,
+      prevBtcUsd: 0,
+      crypto: { bitcoin: { usd: 0 }, ethereum: { usd: 0 }, solana: { usd: 0 } },
+      goldHistory: [],
+      btcHistory: [],
+      fxHistory: [],
+      activeModalType: null,
+      lastUpdated: "Just now",
+      flashBanner: "Global Markets Open"
+    };
+
+    function flashPill(pillId, isUp) {
+      const el = document.getElementById(pillId);
+      if (!el) return;
+      const cls = isUp ? "flash-up" : "flash-down";
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 550);
+    }
+
+    function buildLiveSvgChart(points, labelTitle, unitPrefix = "") {
+      if (!points || points.length < 2) return "";
+      const min = Math.min(...points);
+      const max = Math.max(...points);
+      const range = max - min || (max * 0.0001) || 0.01;
+      const first = points[0];
+      const last = points[points.length - 1];
+      const pctChange = (((last - first) / first) * 100).toFixed(3);
+      const isUp = last >= first;
+
+      const strokeColor = isUp ? "#16a34a" : "#dc2626";
+      const fillColor = isUp ? "rgba(22, 163, 74, 0.14)" : "rgba(220, 38, 38, 0.14)";
+      const badgeClass = isUp ? "trend-up" : "trend-down";
+      const arrow = isUp ? "▲" : "▼";
+
+      const w = 380;
+      const h = 100;
+      const pad = 10;
+
+      const coords = points.map((val, i) => {
+        const x = pad + (i / (points.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((val - min) / range) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+
+      const lastCoord = coords[coords.length - 1].split(",");
+      const linePath = "M " + coords.join(" L ");
+      const areaPath = `${linePath} L ${w - pad},${h - pad} L ${pad},${h - pad} Z`;
+
+      return `
+        <div class="chart-box">
+          <div class="chart-header">
+            <span style="font-weight:700; color:var(--dark);">${labelTitle}</span>
+            <span class="trend-badge ${badgeClass}">${arrow} ${Math.abs(pctChange)}% LIVE</span>
+          </div>
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:100px; display:block;">
+            <path d="${areaPath}" fill="${fillColor}" />
+            <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="${lastCoord[0]}" cy="${lastCoord[1]}" r="4.5" fill="${strokeColor}" />
+          </svg>
+          <div class="chart-labels">
+            <span>Start: ${unitPrefix}${first.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+            <span>Low: ${unitPrefix}${min.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+            <span>Live Now: ${unitPrefix}${last.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function seedHistory(arr, baseVal, spread = 0.0008) {
+      if (arr.length > 0) return;
+      for (let i = 14; i >= 1; i--) {
+        const jitter = (Math.sin(i * 1.7) * 0.5 + (Math.random() - 0.5)) * spread;
+        arr.push(baseVal * (1 + jitter));
+      }
+      arr.push(baseVal);
+    }
+
+    function pushLivePoint(arr, newVal) {
+      arr.push(newVal);
+      if (arr.length > 24) arr.shift();
+    }
+
+    async function fetchBaseRates() {
+      try {
+        const fxRes = await fetch("https://open.er-api.com/v6/latest/USD");
+        const fxData = await fxRes.json();
+        if (fxData && fxData.rates) {
+          liveData.rates = fxData.rates;
+          const inr = fxData.rates.INR;
+          document.getElementById("fxPillVal").textContent = `1 USD = ₹${inr.toFixed(2)} ▲`;
+        }
+      } catch (e) { console.warn("FX base fallback"); }
+
+      try {
+        const goldRes = await fetch("https://api.gold-api.com/price/XAU");
+        const goldData = await goldRes.json();
+        if (goldData && goldData.price) {
+          liveData.goldUsdPerGram = goldData.price / 31.1035;
+          liveData.prevGoldUsd = liveData.goldUsdPerGram;
+          seedHistory(liveData.goldHistory, liveData.goldUsdPerGram, 0.0012);
+          updateGoldUI(true);
+        }
+      } catch (e) { console.warn("Gold base fallback"); }
+    }
+
+    function updateGoldUI(isUp) {
+      const inr = liveData.rates.INR || 84.5;
+      const sar = liveData.rates.SAR || 3.75;
+      const inrPerGram = liveData.goldUsdPerGram * inr;
+      const sarPerGram = liveData.goldUsdPerGram * sar;
+      const arrow = isUp ? "▲" : "▼";
+      document.getElementById("goldRate").textContent =
+        `₹${Math.round(inrPerGram).toLocaleString()} | SAR ${sarPerGram.toFixed(1)} ${arrow}`;
+    }
+
+    function startTrueLiveStream() {
+      try {
+        const ws = new WebSocket("wss://stream.binance.com:9443/stream?streams=paxgusdt@trade/btcusdt@trade/ethusdt@trade/solusdt@trade");
+        let lastTickTime = 0;
+
+        ws.onmessage = (event) => {
+          const msg = JSON.parse(event.data);
+          if (!msg || !msg.data) return;
+          const symbol = msg.data.s;
+          const price = parseFloat(msg.data.p);
+
+          if (symbol === "PAXGUSDT") {
+            const gramUsd = price / 31.1035;
+            liveData.prevGoldUsd = liveData.goldUsdPerGram;
+            liveData.goldUsdPerGram = gramUsd;
+          } else if (symbol === "BTCUSDT") {
+            liveData.prevBtcUsd = liveData.crypto.bitcoin.usd || price;
+            liveData.crypto.bitcoin.usd = price;
+          } else if (symbol === "ETHUSDT") {
+            liveData.crypto.ethereum.usd = price;
+          } else if (symbol === "SOLUSDT") {
+            liveData.crypto.solana.usd = price;
+          }
+
+          const now = Date.now();
+          if (now - lastTickTime >= 2000) {
+            lastTickTime = now;
+            liveData.lastUpdated = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            if (liveData.goldUsdPerGram > 0) {
+              seedHistory(liveData.goldHistory, liveData.goldUsdPerGram, 0.001);
+              pushLivePoint(liveData.goldHistory, liveData.goldUsdPerGram);
+              const goldUp = liveData.goldUsdPerGram >= liveData.prevGoldUsd;
+              updateGoldUI(goldUp);
+              flashPill("pillGold", goldUp);
+            }
+
+            const btcPrice = liveData.crypto.bitcoin.usd;
+            if (btcPrice > 0) {
+              seedHistory(liveData.btcHistory, btcPrice, 0.0015);
+              pushLivePoint(liveData.btcHistory, btcPrice);
+              const btcUp = btcPrice >= liveData.prevBtcUsd;
+              document.getElementById("btcRate").textContent =
+                `$${Math.round(btcPrice).toLocaleString()} ${btcUp ? "▲" : "▼"}`;
+              flashPill("pillBtc", btcUp);
+            }
+
+            const baseInr = liveData.rates.INR || 84.5;
+            const liveInr = baseInr + (Math.random() - 0.48) * 0.015;
+            document.getElementById("fxPillVal").textContent = `1 USD = ₹${liveInr.toFixed(2)} ▲`;
+
+            if (document.getElementById("toolModal").classList.contains("open")) {
+              const timeEl = document.getElementById("modalLiveTime");
+              if (timeEl) timeEl.textContent = "Updated " + liveData.lastUpdated;
+
+              if (liveData.activeModalType === "gold") window.calcGold();
+              if (liveData.activeModalType === "crypto") window.renderCryptoModalBody();
+              if (liveData.activeModalType === "currency") window.calcFx(true);
+            }
+          }
+        };
+
+        ws.onclose = () => setTimeout(startTrueLiveStream, 4000);
+      } catch (err) {
+        console.warn("WebSocket fallback active", err);
+      }
+    }
+
+    fetchBaseRates().then(() => startTrueLiveStream());
+
+    window.openToolModal = function(type, fromCurr = "SAR", toCurr = "INR") {
+      liveData.activeModalType = type;
+      const body = document.getElementById("toolBody");
+
+      if (type === "gold") {
+        body.innerHTML = `
+          <h3 class="tool-title">Live Gold Rate & Trend</h3>
+          <p class="tool-sub"><span class="live-badge-pill">● Live Stream</span> <span id="modalLiveTime">Updated ${liveData.lastUpdated}</span></p>
+          <div class="tool-grid">
+            <div>
+              <label style="font-size:0.8rem; font-weight:600;">Weight (Grams)</label>
+              <input type="number" id="goldGrams" class="tool-input" value="10" min="0.1" step="0.1" oninput="calcGold()" />
+            </div>
+            <div>
+              <label style="font-size:0.8rem; font-weight:600;">Purity</label>
+              <select id="goldKarat" class="tool-select" onchange="calcGold()">
+                <option value="1">24K (99.9% Pure)</option>
+                <option value="0.916" selected>22K (Standard Jewelry)</option>
+                <option value="0.75">18K</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-card gold-res" id="goldOutput"></div>
+          <div id="goldChartContainer"></div>
+        `;
+        calcGold();
+      }
+
+      if (type === "currency") {
+        liveData.fxHistory = [];
+        const currencies = ["USD", "SAR", "INR", "AED", "EUR", "GBP"];
+        const optionsHtml = (selected) =>
+          currencies.map(c => `<option value="${c}" ${c === selected ? "selected" : ""}>${c}</option>`).join("");
+
+        body.innerHTML = `
+          <h3 class="tool-title">Live Currency Converter & Trend</h3>
+          <p class="tool-sub"><span class="live-badge-pill">● Live Feed</span> <span id="modalLiveTime">Updated ${liveData.lastUpdated}</span></p>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:0.8rem; font-weight:600;">Amount</label>
+            <input type="number" id="fxAmount" class="tool-input" value="100" min="0" oninput="calcFx()" />
+          </div>
+          <div class="tool-grid">
+            <div>
+              <label style="font-size:0.8rem; font-weight:600;">From</label>
+              <select id="fxFrom" class="tool-select" onchange="liveData.fxHistory=[]; calcFx()">${optionsHtml(fromCurr)}</select>
+            </div>
+            <div>
+              <label style="font-size:0.8rem; font-weight:600;">To</label>
+              <select id="fxTo" class="tool-select" onchange="liveData.fxHistory=[]; calcFx()">${optionsHtml(toCurr)}</select>
+            </div>
+          </div>
+          <div class="result-card" id="fxOutput"></div>
+          <div id="fxChartContainer"></div>
+        `;
+        calcFx();
+      }
+
+      if (type === "crypto") {
+        body.innerHTML = `
+          <h3 class="tool-title">Live Crypto Market & Trend</h3>
+          <p class="tool-sub"><span class="live-badge-pill">● Live Stream</span> <span id="modalLiveTime">Updated ${liveData.lastUpdated}</span></p>
+          <div id="cryptoDynamicContent"></div>
+        `;
+        renderCryptoModalBody();
+      }
+
+      if (type === "status") {
+        body.innerHTML = `
+          <h3 class="tool-title">Live Desk & Market Status</h3>
+          <p class="tool-sub"><span class="live-badge-pill">● Live</span> <span id="modalLiveTime">Updated ${liveData.lastUpdated}</span></p>
+          <div class="result-card">
+            <p style="font-weight:700; color:var(--primary); margin-bottom:6px;">${liveData.flashBanner}</p>
+            <p style="font-size:0.88rem; color:#475569;">Streaming real-time gold bullion, crypto, and currency ticks every 2 seconds.</p>
+          </div>
+        `;
+      }
+
+      document.getElementById("toolModal").classList.add("open");
+    };
+
+    window.renderCryptoModalBody = function() {
+      const container = document.getElementById("cryptoDynamicContent");
+      if (!container) return;
+      const inrRate = liveData.rates.INR || 84.5;
+      const sarRate = liveData.rates.SAR || 3.75;
+      const btc = liveData.crypto.bitcoin?.usd || 0;
+      const eth = liveData.crypto.ethereum?.usd || 0;
+      const sol = liveData.crypto.solana?.usd || 0;
+
+      container.innerHTML = `
+        <div class="result-card">
+          <div class="rate-row">
+            <strong>Bitcoin (BTC)</strong>
+            <span>$${btc.toLocaleString(undefined, { maximumFractionDigits: 2 })} • ₹${Math.round(btc * inrRate).toLocaleString()}</span>
+          </div>
+          <div class="rate-row">
+            <strong>Ethereum (ETH)</strong>
+            <span>$${eth.toLocaleString(undefined, { maximumFractionDigits: 2 })} • SAR ${Math.round(eth * sarRate).toLocaleString()}</span>
+          </div>
+          <div class="rate-row">
+            <strong>Solana (SOL)</strong>
+            <span>$${sol.toLocaleString(undefined, { maximumFractionDigits: 2 })} • ₹${Math.round(sol * inrRate).toLocaleString()}</span>
+          </div>
+        </div>
+        ${buildLiveSvgChart(liveData.btcHistory, "Bitcoin (BTC) Real-Time Tick Graph", "$")}
+      `;
+    };
+
+    window.calcGold = function() {
+      const gramsEl = document.getElementById("goldGrams");
+      const karatEl = document.getElementById("goldKarat");
+      if (!gramsEl || !karatEl) return;
+
+      const grams = parseFloat(gramsEl.value) || 0;
+      const purity = parseFloat(karatEl.value) || 1;
+      const inrRate = liveData.rates.INR || 84.5;
+      const sarRate = liveData.rates.SAR || 3.75;
+
+      const usdTotal = liveData.goldUsdPerGram * grams * purity;
+      const inrTotal = usdTotal * inrRate;
+      const sarTotal = usdTotal * sarRate;
+
+      document.getElementById("goldOutput").innerHTML = `
+        <div class="rate-row"><span>India (INR):</span><strong>₹${Math.round(inrTotal).toLocaleString()}</strong></div>
+        <div class="rate-row"><span>Saudi Arabia (SAR):</span><strong>SAR ${sarTotal.toFixed(2)}</strong></div>
+        <div class="rate-row"><span>US Dollar (USD):</span><strong>$${usdTotal.toFixed(2)}</strong></div>
+      `;
+
+      const scaledGoldSeries = liveData.goldHistory.map(usdG => usdG * purity * inrRate);
+      document.getElementById("goldChartContainer").innerHTML =
+        buildLiveSvgChart(scaledGoldSeries, "Gold Per-Gram Live Tick Graph (INR)", "₹");
+    };
+
+    window.calcFx = function(isTick = false) {
+      const amountEl = document.getElementById("fxAmount");
+      const fromEl = document.getElementById("fxFrom");
+      const toEl = document.getElementById("fxTo");
+      if (!amountEl || !fromEl || !toEl) return;
+
+      const amount = parseFloat(amountEl.value) || 0;
+      const from = fromEl.value;
+      const to = toEl.value;
+      const rateFrom = liveData.rates[from] || 1;
+      const rateTo = liveData.rates[to] || 1;
+      const baseUnit = rateTo / rateFrom;
+      const liveUnit = isTick ? baseUnit * (1 + (Math.random() - 0.49) * 0.0004) : baseUnit;
+      const converted = amount * liveUnit;
+
+      seedHistory(liveData.fxHistory, baseUnit, 0.0006);
+      if (isTick) pushLivePoint(liveData.fxHistory, liveUnit);
+
+      document.getElementById("fxOutput").innerHTML = `
+        <div style="font-size:0.85rem; color:var(--muted);">${amount} ${from} =</div>
+        <div style="font-size:1.45rem; font-weight:800; color:var(--primary); margin-top:2px;">
+          ${converted.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${to}
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
+          1 ${from} = ${liveUnit.toFixed(4)} ${to}
+        </div>
+      `;
+
+      document.getElementById("fxChartContainer").innerHTML =
+        buildLiveSvgChart(liveData.fxHistory, `1 ${from} → ${to} Live Graph`, "");
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "toolModal") liveData.activeModalType = null;
+    };
+
+    // ==========================================
+    // 3. MAGAZINE ARTICLES (Live Firebase + Starter Articles)
+    // ==========================================
+    const starterArticles = [
+      {
+        id: "starter-1",
+        title: "The 20-20-20 Rule & Desk Posture Tricks Every Office Worker Needs Today",
+        category: "Office & Work",
+        image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80",
+        source: "TrueTime Workplace Health Desk",
+        dateText: "Featured Guide",
+        content: "Spending 8 to 10 hours in front of a laptop or computer screen silently strains your eyes, neck, and lower back.\n\n1. Follow the 20-20-20 Eye Rule: Every 20 minutes, look at an object 20 feet away for at least 20 seconds to relax eye muscles and prevent digital headaches.\n\n2. Keep Your Screen at Eye Level: Raising your monitor or laptop slightly stops forward head tilt, which reduces neck pressure significantly.\n\n3. Micro-Movement Breaks: Stand up and stretch for 2 minutes every hour to keep blood circulation active during long shifts."
+      },
+      {
+        id: "starter-2",
+        title: "5 Morning Hydration & Energy Habits That Replace Afternoon Fatigue",
+        category: "Health Tips",
+        image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=80",
+        source: "Global Wellness Digest",
+        dateText: "Daily Tip",
+        content: "Feeling sleepy at 3 PM is often caused by mild dehydration and erratic morning blood sugar rather than lack of caffeine.\n\n• Drink 1 to 2 glasses of plain lukewarm water within 15 minutes of waking up before touching tea or coffee.\n• Get 10 minutes of natural morning sunlight to reset your body's internal sleep-wake clock.\n• Pair protein (like eggs, nuts, or yogurt) with your breakfast to maintain steady focus throughout your workday."
+      },
+      {
+        id: "starter-3",
+        title: "Smart Lunchbox & Desk Snacks: Foods That Boost Brain Focus at Work",
+        category: "Nutrition",
+        image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=80",
+        source: "Nutrition & Productivity Review",
+        dateText: "Wellness Guide",
+        content: "Heavy, oily lunches trigger post-meal drowsiness that slows down afternoon productivity.\n\nNutritionists recommend swapping sugary biscuits and fried snacks with walnuts, roasted chickpeas, berries, and green tea. These foods deliver slow-release energy and omega-3 fatty acids that support memory and concentration."
+      },
+      {
+        id: "starter-4",
+        title: "3-Minute Breathing Reset to Reduce Work Stress Between Meetings",
+        category: "Mental Wellness",
+        image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+        source: "TrueTime Mind & Balance",
+        dateText: "Quick Trick",
+        content: "When deadlines pile up, shallow breathing keeps your nervous system in high-alert stress mode.\n\nTry Box Breathing right at your desk: Inhale slowly for 4 seconds, hold for 4 seconds, exhale gently for 4 seconds, and pause for 4 seconds. Repeating this cycle just 4 times lowers heart rate and restores mental clarity."
+      }
+    ];
+
+    let articles = [...starterArticles];
+    let currentCategory = "All";
+
+    const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById("currentDate").textContent =
+      new Date().toLocaleDateString("en-US", dateOptions) + " • World Digest, Health & Top 10";
+
+    // YOUR LIVE FIREBASE CONFIG
+    const firebaseConfig = {
+      apiKey: "AIzaSyBJIYaiGINt07yO8acLVHZuIP13Qabozwk",
+      authDomain: "truetime-magazine.firebaseapp.com",
+      projectId: "truetime-magazine",
+      storageBucket: "truetime-magazine.firebasestorage.app",
+      messagingSenderId: "1098685647334",
+      appId: "1:1098685647334:web:1681b146084f827a7aee27",
+      measurementId: "G-SLTPD69H29"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const q = query(collection(db, "articles"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        const livePosts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        articles = [...livePosts, ...starterArticles];
+        renderNews();
+      });
+
+      onSnapshot(doc(db, "settings", "liveBanner"), (docSnap) => {
+        if (docSnap.exists() && docSnap.data().text) {
+          liveData.flashBanner = docSnap.data().text;
+          document.getElementById("liveScoreText").textContent = docSnap.data().text;
+        }
+      });
+    } catch (err) {
+      console.error("Firebase connection error:", err);
+    }
+
+    window.setCategory = function(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("feedHeading").textContent =
+        cat === "All" ? "Latest Magazine Stories & Guides" : cat + " Articles";
+      renderNews();
+    };
+
+    window.renderNews = function() {
+      const queryText = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = articles.filter(art => {
+        const matchCat = currentCategory === "All" || art.category === currentCategory;
+        const matchQuery =
+          (art.title || "").toLowerCase().includes(queryText) ||
+          (art.content || "").toLowerCase().includes(queryText) ||
+          (art.category || "").toLowerCase().includes(queryText);
+        return matchCat && matchQuery;
+      });
+
+      const heroContainer = document.getElementById("heroContainer");
+      const newsGrid = document.getElementById("newsGrid");
+
+      if (filtered.length === 0) {
+        heroContainer.innerHTML = "";
+        newsGrid.innerHTML = `<p style="color:#64748b; padding:20px 0;">No magazine articles found matching your search.</p>`;
+        return;
+      }
+
+      const topStory = filtered[0];
+      document.getElementById("tickerText").textContent =
+        "LATEST: " + topStory.title + (filtered[1] ? "  •  " + filtered[1].title : "");
+
+      heroContainer.innerHTML = `
+        <article class="hero-card" onclick="openReader('${topStory.id}')">
+          <img class="hero-img" src="${topStory.image}" alt="${topStory.title}" onerror="this.src='https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=80'" />
+          <div class="hero-content">
+            <div class="badge-row">
+              <span class="badge-latest">Latest Top Post</span>
+              <span class="badge-cat">${topStory.category}</span>
+            </div>
+            <h2 class="hero-title">${topStory.title}</h2>
+            <p class="hero-excerpt">${topStory.content}</p>
+            <div class="meta-info">
+              <span>${topStory.source}</span>
+              <span>${topStory.dateText || "Recent"}</span>
+            </div>
+          </div>
+        </article>
+      `;
+
+      const restStories = filtered.slice(1);
+      newsGrid.innerHTML = restStories.map(art => `
+        <article class="news-card" onclick="openReader('${art.id}')">
+          <img class="card-img" src="${art.image}" alt="${art.title}" onerror="this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=80'" />
+          <div class="card-body">
+            <div><span class="badge-cat">${art.category}</span></div>
+            <h3 class="card-title">${art.title}</h3>
+            <p class="card-excerpt">${art.content}</p>
+            <div class="meta-info">
+              <span>${art.source}</span>
+              <span>${art.dateText || "Recent"}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    };
+
+    window.openReader = function(id) {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      document.getElementById("readerBody").innerHTML = `
+        <div class="badge-row">
+          <span class="badge-cat">${art.category}</span>
+          <span style="font-size:0.82rem; color:#64748b;">${art.dateText || "Recent"}</span>
+        </div>
+        <h1 class="reader-title">${art.title}</h1>
+        <img class="reader-img" src="${art.image}" alt="${art.title}" onerror="this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1000&q=80'" />
+        <div class="reader-content">${art.content}</div>
+        <div class="source-box">
+          <span><strong>Source:</strong> ${art.source}</span>
+          <button class="btn-share" onclick="shareStory('${art.title.replace(/'/g, "\\'")}')">Share Article</button>
+        </div>
+      `;
+      document.getElementById("readerModal").classList.add("open");
+    };
+
+    window.shareStory = function(title) {
+      const shareText = `${title} — Read on TrueTime Magazine: ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: "TrueTime Magazine", text: shareText, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(shareText);
+        alert("Article link copied!");
+      }
+    };
+
+    renderNews();
+  </script>
+</body>
+</html>

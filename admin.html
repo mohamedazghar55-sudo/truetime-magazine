@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — TrueTime Magazine</title>
+  <style>
+    :root { --primary: #0f766e; --accent: #b91c1c; --edit: #2563eb; --dark: #0f172a; --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--dark); padding: 16px; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .card { background: var(--card); border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); margin-bottom: 24px; border: 1px solid var(--border); }
+    h1 { font-family: Georgia, serif; font-size: 1.6rem; margin-bottom: 6px; }
+    h1 span { color: var(--primary); }
+    .subtitle { color: #64748b; font-size: 0.88rem; margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: inherit; }
+    textarea { min-height: 150px; resize: vertical; }
+    .btn-row { display: flex; gap: 10px; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 12px 18px; border-radius: 6px; font-weight: 700; font-size: 0.95rem; cursor: pointer; width: 100%; }
+    .btn:hover { background: #115e59; }
+    .btn-update { background: var(--edit); }
+    .btn-update:hover { background: #1d4ed8; }
+    .btn-cancel { background: #64748b; width: auto; white-space: nowrap; }
+    .btn-cancel:hover { background: #475569; }
+    .action-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-edit { background: var(--edit); color: #fff; border: none; padding: 6px 11px; border-radius: 5px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .btn-edit:hover { background: #1d4ed8; }
+    .btn-del { background: #ef4444; color: #fff; border: none; padding: 6px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .btn-del:hover { background: #dc2626; }
+    .post-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+    .post-item:last-child { border-bottom: none; }
+    .badge { background: #ccfbf1; color: var(--primary); font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .edit-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; display: none; }
+    #adminDashboard { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Login Screen -->
+    <div class="card" id="loginCard" style="max-width: 400px; margin: 60px auto; text-align: center;">
+      <h1>True<span>Time</span> Admin</h1>
+      <p class="subtitle">Enter Editor PIN to manage live magazine posts</p>
+      <div class="form-group">
+        <input type="password" id="pinInput" placeholder="Enter Secret PIN" style="text-align: center; font-size: 1.1rem;" />
+      </div>
+      <button class="btn" onclick="checkPin()">Unlock Dashboard</button>
+    </div>
+
+    <!-- Main Admin Dashboard -->
+    <div id="adminDashboard">
+      <div class="card" id="formCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h1>True<span>Time</span> Publisher</h1>
+            <p class="subtitle">Publish a new post or edit an existing live article below</p>
+          </div>
+          <a href="index.html" target="_blank" style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">View Live Site →</a>
+        </div>
+
+        <div class="edit-banner" id="editBanner">
+          Editing Mode Active — Make your changes below and click "Update Article"
+        </div>
+
+        <form onsubmit="savePost(event)">
+          <input type="hidden" id="editDocId" value="" />
+
+          <div class="form-group">
+            <label>Headline / Article Title *</label>
+            <input type="text" id="title" required placeholder="Enter article headline..." />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="category">
+              <option value="World">World</option>
+              <option value="Health Tips">Health Tips</option>
+              <option value="Office & Work">Office & Work</option>
+              <option value="Nutrition">Nutrition</option>
+              <option value="Mental Wellness">Mental Wellness</option>
+              <option value="Fitness">Fitness</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cover Image URL (Optional)</label>
+            <input type="url" id="image" placeholder="https://images.unsplash.com/..." />
+          </div>
+          <div class="form-group">
+            <label>Source Credit (e.g., Reuters, BBC, UNESCO)</label>
+            <input type="text" id="source" placeholder="Source: TrueTime Global Desk" />
+          </div>
+          <div class="form-group">
+            <label>Full Article Content *</label>
+            <textarea id="content" required placeholder="Write or paste your article content here..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn" id="pubBtn">Publish Live to Top</button>
+            <button type="button" class="btn btn-cancel" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 12px;">Published Articles (Live Database)</h2>
+        <div id="manageList"><p style="color:#64748b;">Loading posts...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // YOUR LIVE FIREBASE CONFIG
+    const firebaseConfig = {
+      apiKey: "AIzaSyBJIYaiGINt07yO8acLVHZuIP13Qabozwk",
+      authDomain: "truetime-magazine.firebaseapp.com",
+      projectId: "truetime-magazine",
+      storageBucket: "truetime-magazine.firebasestorage.app",
+      messagingSenderId: "1098685647334",
+      appId: "1:1098685647334:web:1681b146084f827a7aee27",
+      measurementId: "G-SLTPD69H29"
+    };
+
+    const ADMIN_PIN = "7860";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let cachedPosts = {};
+
+    window.checkPin = function() {
+      const entered = document.getElementById("pinInput").value;
+      if (entered === ADMIN_PIN) {
+        document.getElementById("loginCard").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        loadPosts();
+      } else {
+        alert("Wrong PIN! Try again.");
+      }
+    };
+
+    window.savePost = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("pubBtn");
+      const editId = document.getElementById("editDocId").value;
+
+      btn.disabled = true;
+      btn.textContent = editId ? "Updating..." : "Publishing...";
+
+      try {
+        const postData = {
+          title: document.getElementById("title").value.trim(),
+          category: document.getElementById("category").value,
+          image: document.getElementById("image").value.trim() || "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80",
+          source: document.getElementById("source").value.trim() || "TrueTime Desk",
+          content: document.getElementById("content").value.trim()
+        };
+
+        if (editId) {
+          // Update existing live article
+          await updateDoc(doc(db, "articles", editId), postData);
+          cancelEdit();
+          alert("Article updated live on TrueTime Magazine!");
+        } else {
+          // Publish brand-new article to top
+          const now = new Date();
+          postData.dateText = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+          postData.createdAt = Date.now();
+          await addDoc(collection(db, "articles"), postData);
+          e.target.reset();
+          alert("Published! Your article is now live at the TOP of TrueTime Magazine.");
+        }
+      } catch (err) {
+        alert("Error saving: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = document.getElementById("editDocId").value ? "Update Article" : "Publish Live to Top";
+      }
+    };
+
+    window.startEdit = function(id) {
+      const item = cachedPosts[id];
+      if (!item) return;
+
+      document.getElementById("editDocId").value = id;
+      document.getElementById("title").value = item.title || "";
+      document.getElementById("category").value = item.category || "World";
+      document.getElementById("image").value = item.image || "";
+      document.getElementById("source").value = item.source || "";
+      document.getElementById("content").value = item.content || "";
+
+      const pubBtn = document.getElementById("pubBtn");
+      pubBtn.textContent = "Update Article";
+      pubBtn.classList.add("btn-update");
+
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      document.getElementById("editBanner").style.display = "block";
+      document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.cancelEdit = function() {
+      document.getElementById("editDocId").value = "";
+      document.querySelector("form").reset();
+
+      const pubBtn = document.getElementById("pubBtn");
+      pubBtn.textContent = "Publish Live to Top";
+      pubBtn.classList.remove("btn-update");
+
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("editBanner").style.display = "none";
+    };
+
+    function loadPosts() {
+      const q = query(collection(db, "articles"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        const list = document.getElementById("manageList");
+        cachedPosts = {};
+        if (snapshot.empty) {
+          list.innerHTML = `<p style="color:#64748b;">No posts yet. Publish your first story above!</p>`;
+          return;
+        }
+        list.innerHTML = snapshot.docs.map(d => {
+          const item = d.data();
+          cachedPosts[d.id] = item;
+          return `
+            <div class="post-item">
+              <div>
+                <span class="badge">${item.category}</span>
+                <strong style="display:block; margin-top:4px;">${item.title}</strong>
+                <small style="color:#64748b;">${item.dateText} • ${item.source}</small>
+              </div>
+              <div class="action-btns">
+                <button class="btn-edit" onclick="startEdit('${d.id}')">Edit</button>
+                <button class="btn-del" onclick="removePost('${d.id}')">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    window.removePost = async function(id) {
+      if (confirm("Delete this article permanently?")) {
+        if (document.getElementById("editDocId").value === id) cancelEdit();
+        await deleteDoc(doc(db, "articles", id));
+      }
+    };
+  </script>
+</body>
+</html>
